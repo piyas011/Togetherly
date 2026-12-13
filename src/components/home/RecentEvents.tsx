@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import EventCard from "./EventCard";
-import { events } from "@/data/events";
 
-const RecentEvents = () => {
+const RecentEvents = async () => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
+    cache: "no-store",
+  });
+  const events = await res.json();
+
   // Get today's date
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toISOString().slice(0, 10);
 
   // Filter upcoming events and sort by nearest date
   const sortedEvents = [...events]
     .filter((event) => event.date >= today)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   // Show only the first 3 events
   const recentEvents = sortedEvents.slice(0, 3);
@@ -40,8 +44,8 @@ const RecentEvents = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {recentEvents.map((event) => (
-            <EventCard key={event.id} event={event} />
+          {recentEvents.map((event, i) => (
+            <EventCard key={i} event={event} />
           ))}
         </div>
 

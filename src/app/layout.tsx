@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/header/Header";
 import Footer from "@/components/shared/footer/Footer";
+import ThemeProvider from "@/contexts/ThemeProvider";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -38,13 +39,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${roboto.className} h-full antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${roboto.className} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">
-        <header className="h-16 shrink-0 lg:h-[76px]">
-          <Header />
-        </header>
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <header className="h-16 shrink-0 lg:h-19">
+            <Header />
+          </header>
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,18 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import type { Event } from "@/data/events";
+import { Event } from "../../../types/type";
 
-export default function EventCard({ event }: { event: Event }) {
+interface eventProps {
+  event: Event;
+}
+
+export default function EventCard({ event }: eventProps) {
   const eventDate = new Date(`${event.date}T00:00:00Z`).toLocaleDateString(
     "en-GB",
-    { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" },
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    },
   );
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-700 dark:bg-[#1F2937] dark:hover:border-emerald-800">
       <Link
-        href={`/events/${event.id}`}
+        href={`/upcoming-events/${event._id}`}
         aria-label={`View details for ${event.title}`}
         className="flex flex-1 flex-col rounded-t-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#228B45] dark:focus-visible:ring-[#22A052]"
       >
@@ -80,7 +89,7 @@ export default function EventCard({ event }: { event: Event }) {
         </Link>
 
         <Link
-          href={`/events/${event.id}`}
+          href={`upcoming-events/${event._id}`}
           className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-[#228B45] transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B45] dark:text-[#22A052] dark:hover:bg-emerald-950/50 dark:focus-visible:ring-[#22A052]"
         >
           Details

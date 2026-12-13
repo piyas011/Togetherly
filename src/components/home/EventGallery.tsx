@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { events } from "@/data/events";
 
-export default function EventGallery() {
+export default async function EventGallery() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`);
+  const events = await res.json();
   const galleryEvents = [...events]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 6);
 
   return (
@@ -39,10 +40,9 @@ export default function EventGallery() {
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {galleryEvents.map((event) => (
-            <Link
-              key={event.id}
-              href={`/events/${event.id}`}
+          {galleryEvents.map((event, i) => (
+            <div
+              key={i}
               className="group overflow-hidden rounded-2xl border border-gray-200 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-700"
             >
               {/* Image */}
@@ -61,10 +61,6 @@ export default function EventGallery() {
                 <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#228B45] shadow-sm">
                   {event.category}
                 </span>
-
-                <div className="absolute bottom-4 right-4 flex size-10 translate-y-3 items-center justify-center rounded-full bg-white text-[#228B45] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <ArrowUpRight size={20} />
-                </div>
               </div>
 
               {/* Content */}
@@ -81,7 +77,7 @@ export default function EventGallery() {
                   <span className="truncate">{event.location}</span>
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
 
