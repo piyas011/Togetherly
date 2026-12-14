@@ -1,2 +1,4 @@
-// Keep this route module valid until auth handlers are configured.
-export {};
+import { auth } from "@/lib/auth"; // path to your auth file
+import { toNextJsHandler } from "better-auth/next-js";
+
+export const { POST, GET } = toNextJsHandler(auth);
