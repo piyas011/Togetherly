@@ -101,7 +101,7 @@ const ProfileDropdown = () => {
                 <DropdownMenuItem
                   render={
                     <Link
-                      href="/events/create"
+                      href="/create-event"
                       className="flex cursor-pointer items-center gap-3"
                     />
                   }
@@ -113,7 +113,7 @@ const ProfileDropdown = () => {
                 <DropdownMenuItem
                   render={
                     <Link
-                      href="/events/manage"
+                      href="/manage-events"
                       className="flex cursor-pointer items-center gap-3"
                     />
                   }
@@ -125,7 +125,7 @@ const ProfileDropdown = () => {
                 <DropdownMenuItem
                   render={
                     <Link
-                      href="/events/joined"
+                      href="/joined-events"
                       className="flex cursor-pointer items-center gap-3"
                     />
                   }
@@ -140,7 +140,7 @@ const ProfileDropdown = () => {
               {/* Dropdown Logout */}
               <DropdownMenuItem
                 className="cursor-pointer gap-3 rounded-lg text-red-500 transition-colors focus:bg-red-50 focus:text-red-600 dark:focus:bg-red-500/10 dark:focus:text-red-400"
-                onSelect={handleLogout}
+                onClick={handleLogout}
               >
                 <LogOut size={17} />
                 Log Out

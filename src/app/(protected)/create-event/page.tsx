@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { authClient } from "@/lib/auth-client";
 
 const categories = [
   "Environment",
@@ -84,7 +85,7 @@ function getTodayDate() {
 
 export default function CreateEventPage() {
   const [form, setForm] = useState<EventForm>(initialForm);
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const todayDate = useSyncExternalStore(
@@ -99,6 +100,12 @@ export default function CreateEventPage() {
       [name]: value,
     }));
   };
+
+  const { data } = authClient.useSession();
+  const userName = data?.user.name;
+  const userEmail = data?.user.email;
+  const userId = data?.user.id;
+  const avatar = data?.user.image;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -130,42 +137,43 @@ export default function CreateEventPage() {
       date: form.date,
       image: form.image.trim(),
       location: form.location.trim(),
-      organizerId: form.organizerId.trim(),
-      organizer: form.organizer.trim(),
+      organizerId: userId,
+      organizer: userName,
+      organizerEmail: userEmail,
       role: form.role.trim(),
-      avatar: form.avatar.trim(),
+      avatar: avatar,
       participants: 0,
       maxParticipants,
     };
 
-    // try {
-    //   setLoading(true);
+    try {
+      setLoading(true);
 
-    //   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
-    //     method: "POST",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify(eventData),
-    //   });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(eventData),
+      });
 
-    //   const result = await res.json();
+      const result = await res.json();
 
-    //   if (!res.ok) {
-    //     throw new Error(result.message || "Failed to create event.");
-    //   }
+      if (!res.ok) {
+        throw new Error(result.message || "Failed to create event.");
+      }
 
-    //   setMessage("Your event has been created successfully!");
-    //   setForm(initialForm);
-    // } catch (err) {
-    //   setError(
-    //     err instanceof Error
-    //       ? err.message
-    //       : "Something went wrong. Please try again.",
-    //   );
-    // } finally {
-    //   setLoading(false);
-    // }
+      setMessage("Your event has been created successfully!");
+      setForm(initialForm);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
 
     console.log(eventData);
   };
