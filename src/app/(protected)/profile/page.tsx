@@ -314,34 +314,42 @@ export default function ProfilePage() {
               </div>
             ) : tab === "Joined events" ? (
               <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-lg font-bold">Joined events</h2>
+                {event ? (
+                  <>helo</>
+                ) : (
+                  <>
+                    <div>
+                      <div className="mb-3 flex items-center justify-between">
+                        <h2 className="text-lg font-bold">Joined events</h2>
 
-                  <Link
-                    href="/upcoming-events"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#228B45] px-4 py-2 text-sm font-medium text-[#228B45] transition-colors hover:bg-[#228B45] hover:text-white dark:border-[#22A052] dark:text-[#22A052] dark:hover:bg-[#22A052] dark:hover:text-white"
-                  >
-                    Explore Events
-                    <ArrowRight size={17} />
-                  </Link>
-                </div>
-                <div className="rounded-xl border border-dashed border-gray-300 px-5 py-10 text-center dark:border-gray-700">
-                  <Users className="mx-auto size-6 text-gray-400" />
-                  <p className="mt-3 font-semibold">
-                    Joined events aren’t available yet
-                  </p>
-                  <p className="mx-auto mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
-                    This app does not currently provide an endpoint for your
-                    participation history.
-                  </p>
-                  <Button
-                    render={<Link href="/upcoming-events" />}
-                    variant="outline"
-                    className="mt-4"
-                  >
-                    Browse events
-                  </Button>
-                </div>
+                        <Link
+                          href="/upcoming-events"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#228B45] px-4 py-2 text-sm font-medium text-[#228B45] transition-colors hover:bg-[#228B45] hover:text-white dark:border-[#22A052] dark:text-[#22A052] dark:hover:bg-[#22A052] dark:hover:text-white"
+                        >
+                          Explore Events
+                          <ArrowRight size={17} />
+                        </Link>
+                      </div>
+                      <div className="rounded-xl border border-dashed border-gray-300 px-5 py-10 text-center dark:border-gray-700">
+                        <Users className="mx-auto size-6 text-gray-400" />
+                        <p className="mt-3 font-semibold">
+                          Joined events aren’t available yet
+                        </p>
+                        <p className="mx-auto mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
+                          This app does not currently provide an endpoint for
+                          your participation history.
+                        </p>
+                        <Button
+                          render={<Link href="/upcoming-events" />}
+                          variant="outline"
+                          className="mt-4"
+                        >
+                          Browse events
+                        </Button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             ) : (
               <div>

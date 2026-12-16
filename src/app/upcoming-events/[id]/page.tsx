@@ -17,7 +17,6 @@ import {
   UsersRound,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -29,6 +28,9 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import JoinEventButton from "@/components/events/JoinEventButton";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 interface EventDetailsParams {
   id: string;
@@ -39,6 +41,7 @@ interface EventDetailsPageProps {
 }
 
 interface Event {
+  _id: string;
   image: string;
   title: string;
   category: string;
@@ -59,8 +62,15 @@ export const metadata: Metadata = {
 
 async function EventDetailsContent({ params }: EventDetailsPageProps) {
   const { id }: EventDetailsParams = await params;
-  const res: Response = await fetch(`http://localhost:5000/events/${id}`);
+  const res: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/events/${id}`,
+  );
   const event: Event = await res.json();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  const user = session?.user;
+
   const organizerInitials: string = (event.organizer ?? "")
     .split(/\s+/)
     .filter(Boolean)
@@ -293,7 +303,7 @@ async function EventDetailsContent({ params }: EventDetailsPageProps) {
           <aside className="space-y-6 lg:sticky lg:top-8">
             {/* Join Card */}
             <Card className="overflow-hidden rounded-3xl border-gray-200 shadow-sm dark:border-gray-700 dark:bg-[#1F2937]">
-              <div className="bg-gradient-to-r from-[#228B45] to-emerald-600 p-6 text-white">
+              <div className="-mt-5 bg-linear-to-r from-[#228B45] to-emerald-600 p-6 text-white">
                 <p className="text-sm font-medium text-white/80">
                   Be part of something meaningful
                 </p>
@@ -388,14 +398,16 @@ async function EventDetailsContent({ params }: EventDetailsPageProps) {
                 </div>
 
                 {/* Join Button */}
-                <Button
-                  disabled={isFull}
-                  className="mt-7 h-12 w-full rounded-xl bg-[#228B45] font-bold text-white hover:bg-[#176b34] disabled:bg-gray-400 dark:bg-[#22A052] dark:hover:bg-green-600 cursor-pointer"
-                >
-                  {isFull ? "Event Full" : "Join This Event"}
-
-                  {!isFull && <ArrowRight className="ml-2 size-4" />}
-                </Button>
+                {user ? (
+                  <JoinEventButton isFull={isFull} event={event} user={user} />
+                ) : (
+                  <Link
+                    href="/sign-in"
+                    className="mt-6 flex w-full items-center justify-center rounded-md bg-[#228B45] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d763a]"
+                  >
+                    Sign in to join
+                  </Link>
+                )}
 
                 <p className="mt-4 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">
                   Join the community and make a positive impact together.
