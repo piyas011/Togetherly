@@ -5,7 +5,6 @@ import {
   LogIn,
   TicketCheck,
   UserPlus,
-  UserRound,
   PlusCircle,
   CalendarDays,
   LogOut,
