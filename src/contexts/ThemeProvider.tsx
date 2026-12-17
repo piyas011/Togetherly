@@ -22,3 +22,17 @@ export default function ThemeProvider({
     </NextThemeProvider>
   );
 }
+
+import { authClient } from "@/lib/auth-client";
+
+export const useCurrentUser = () => {
+  const { data: session, isPending } = authClient.useSession();
+
+  const user = session?.user ?? null;
+
+  return {
+    user,
+    isPending,
+    isLoggedIn: !!user,
+  };
+};

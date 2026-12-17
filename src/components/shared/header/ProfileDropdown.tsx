@@ -86,7 +86,7 @@ const ProfileDropdown = () => {
 
                 <DropdownMenuSeparator />
 
-                <DropdownMenuItem
+                {/* <DropdownMenuItem
                   render={
                     <Link
                       href="/profile"
@@ -96,7 +96,7 @@ const ProfileDropdown = () => {
                 >
                   <UserRound size={17} />
                   Profile
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
 
                 <DropdownMenuItem
                   render={

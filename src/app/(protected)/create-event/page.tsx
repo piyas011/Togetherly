@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const categories = [
   "Environment",
@@ -101,6 +102,7 @@ export default function CreateEventPage() {
     }));
   };
 
+  const router = useRouter();
   const { data } = authClient.useSession();
   const userName = data?.user.name;
   const userEmail = data?.user.email;
@@ -140,7 +142,7 @@ export default function CreateEventPage() {
       organizerId: userId,
       organizer: userName,
       organizerEmail: userEmail,
-      role: form.role.trim(),
+
       avatar: avatar,
       participants: 0,
       maxParticipants,
@@ -165,6 +167,7 @@ export default function CreateEventPage() {
 
       setMessage("Your event has been created successfully!");
       setForm(initialForm);
+      router.push("/manage-events");
     } catch (err) {
       setError(
         err instanceof Error

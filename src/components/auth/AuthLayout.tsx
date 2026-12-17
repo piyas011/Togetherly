@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ReactNode } from "react";
+import CurrentYear from "@/components/auth/CurrentYear";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -69,7 +70,7 @@ export default function AuthLayout({
         </div>
 
         <p className="mt-6 text-center text-xs text-gray-400">
-          © {new Date().getFullYear()} Togetherly. All rights reserved.
+          © <CurrentYear /> Togetherly. All rights reserved.
         </p>
       </div>
     </main>
