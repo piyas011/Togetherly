@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { FaFacebook, FaGithub } from "react-icons/fa";
+import { toast } from "sonner";
 
 export default function SocialLoginButtons() {
   const [loading, setLoading] = useState<string | null>(null);
@@ -16,12 +17,17 @@ export default function SocialLoginButtons() {
     try {
       setLoading(provider);
 
-      await signIn.social({
+      const { error } = await signIn.social({
         provider,
         callbackURL: "/",
       });
+      if (error) {
+        toast.error(error.message || `Could not sign in with ${provider}.`);
+        setLoading(null);
+      }
     } catch (error) {
       console.error(`${provider} login failed:`, error);
+      toast.error(error instanceof Error ? error.message : `Could not sign in with ${provider}.`);
       setLoading(null);
     }
   };
